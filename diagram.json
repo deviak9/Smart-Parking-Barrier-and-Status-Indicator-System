@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "author": "Akankshya Devi",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -68.5, "left": -105.8, "attrs": {} },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb1",
+      "top": 42.4,
+      "left": -133.3,
+      "attrs": { "common": "cathode" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 36.4, "left": 124.8, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v28.8", "h56.8" ] ],
+    [ "pot1:SIG", "esp:34", "green", [ "v0" ] ],
+    [ "rgb1:R", "esp:25", "red", [ "v19.2", "h115.2" ] ],
+    [ "rgb1:G", "esp:26", "green", [ "v28.8", "h97.3" ] ],
+    [ "rgb1:B", "esp:27", "blue", [ "v0" ] ],
+    [ "rgb1:COM", "esp:GND.1", "black", [ "v57.2", "h105.7" ] ],
+    [ "pot1:GND", "esp:GND.1", "black", [ "v153.6" ] ],
+    [ "esp:5V", "servo1:V+", "red", [ "h-52.61", "v28.8", "h163.2", "v-96.1" ] ],
+    [ "esp:GND.3", "servo1:GND", "black", [ "h24.04" ] ],
+    [ "esp:18", "servo1:PWM", "green", [ "h24.04" ] ]
+  ],
+  "dependencies": {}
+}
